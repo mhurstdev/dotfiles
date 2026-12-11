@@ -4,6 +4,11 @@ require "config.autocmds"
 require "config.options"
 require "config.filetype"
 require "config.lsp"
+require "config.claude"
+require "config.statusline"
+require "config.tui"
+
+vim.cmd.colorscheme "dusk"
 
 local lazypath = vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
@@ -24,6 +29,9 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup("plugins", {
 	git = {
 		url_format = "git@github.com:%s.git",
+	},
+	install = {
+		colorscheme = { "dusk" },
 	},
 	change_detection = {
 		notify = false,

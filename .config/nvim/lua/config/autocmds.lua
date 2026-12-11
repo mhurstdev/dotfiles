@@ -4,13 +4,17 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 	end,
 })
 
--- Floats
-local function warlock_floats()
-	vim.api.nvim_set_hl(0, "NormalFloat", { fg = "#a9bccb", bg = "#15232f" })
-	vim.api.nvim_set_hl(0, "FloatBorder", { fg = "#f08a1c", bg = "#15232f" })
-	vim.api.nvim_set_hl(0, "FloatTitle", { fg = "#15232f", bg = "#f08a1c", bold = true })
-end
-
-warlock_floats()
-
-vim.api.nvim_create_autocmd("ColorScheme", { callback = warlock_floats })
+-- No diagnostic underlines while typing; they come back on leaving insert mode.
+local diag_underline = vim.api.nvim_create_augroup("diag_underline", { clear = true })
+vim.api.nvim_create_autocmd("InsertEnter", {
+	group = diag_underline,
+	callback = function()
+		vim.diagnostic.config { underline = false }
+	end,
+})
+vim.api.nvim_create_autocmd("InsertLeave", {
+	group = diag_underline,
+	callback = function()
+		vim.diagnostic.config { underline = true }
+	end,
+})
