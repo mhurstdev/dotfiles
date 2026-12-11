@@ -22,3 +22,8 @@ vim.opt.updatetime = 1000
 vim.opt.mouse = ""
 vim.opt.laststatus = 0
 vim.opt.ruler = false
+
+-- show trailing spaces as a dot; tabs render as plain whitespace
+-- (tab must stay set, otherwise 'list' shows tabs as ^I)
+vim.opt.list = true
+vim.opt.listchars = { tab = "  ", trail = "·", nbsp = "␣" }
