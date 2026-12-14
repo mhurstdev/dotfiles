@@ -82,4 +82,9 @@ config.font_size = 16
 -- no ligatures: `:=` and `!=` stay as typed
 config.harfbuzz_features = { "calt=0", "clig=0", "liga=0" }
 
+-- Keys ---------------------------------------------------------------------
+-- Left Option composes like the right one does by default, so Option+3
+-- types `#` on a UK layout. Left Option no longer sends Alt/Meta.
+config.send_composed_key_when_left_alt_is_pressed = true
+
 return config
